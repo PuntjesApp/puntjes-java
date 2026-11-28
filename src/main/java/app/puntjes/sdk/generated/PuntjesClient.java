@@ -4,6 +4,7 @@ import app.puntjes.sdk.generated.branches.BranchesRequestBuilder;
 import app.puntjes.sdk.generated.campaigns.CampaignsRequestBuilder;
 import app.puntjes.sdk.generated.client.ClientRequestBuilder;
 import app.puntjes.sdk.generated.customers.CustomersRequestBuilder;
+import app.puntjes.sdk.generated.giftcards.GiftCardsRequestBuilder;
 import app.puntjes.sdk.generated.health.HealthRequestBuilder;
 import app.puntjes.sdk.generated.me.MeRequestBuilder;
 import app.puntjes.sdk.generated.partner.PartnerRequestBuilder;
@@ -60,6 +61,14 @@ public class PuntjesClient extends BaseRequestBuilder {
     @jakarta.annotation.Nonnull
     public CustomersRequestBuilder customers() {
         return new CustomersRequestBuilder(pathParameters, requestAdapter);
+    }
+    /**
+     * The giftCards property
+     * @return a {@link GiftCardsRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public GiftCardsRequestBuilder giftCards() {
+        return new GiftCardsRequestBuilder(pathParameters, requestAdapter);
     }
     /**
      * The health property
