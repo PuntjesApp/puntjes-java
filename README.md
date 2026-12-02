@@ -18,7 +18,7 @@ Maven:
 <dependency>
   <groupId>com.github.PuntjesApp</groupId>
   <artifactId>puntjes-java</artifactId>
-  <version>1.7.0</version> <!-- x-release-please-version -->
+  <version>1.8.0</version> <!-- x-release-please-version -->
 </dependency>
 ```
 
@@ -31,7 +31,7 @@ repositories {
 }
 
 dependencies {
-    implementation 'com.github.PuntjesApp:puntjes-java:1.7.0' // x-release-please-version
+    implementation 'com.github.PuntjesApp:puntjes-java:1.8.0' // x-release-please-version
 }
 ```
 
