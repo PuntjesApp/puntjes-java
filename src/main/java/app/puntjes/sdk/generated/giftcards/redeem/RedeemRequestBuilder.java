@@ -1,5 +1,6 @@
 package app.puntjes.sdk.generated.giftcards.redeem;
 
+import app.puntjes.sdk.generated.giftcards.redeem.undo.UndoRequestBuilder;
 import app.puntjes.sdk.generated.models.ErrorResponse;
 import app.puntjes.sdk.generated.models.RedeemGiftCardApiData;
 import com.microsoft.kiota.BaseRequestBuilder;
@@ -19,6 +20,14 @@ import java.util.Objects;
  */
 @jakarta.annotation.Generated("com.microsoft.kiota")
 public class RedeemRequestBuilder extends BaseRequestBuilder {
+    /**
+     * The undo property
+     * @return a {@link UndoRequestBuilder}
+     */
+    @jakarta.annotation.Nonnull
+    public UndoRequestBuilder undo() {
+        return new UndoRequestBuilder(pathParameters, requestAdapter);
+    }
     /**
      * Instantiates a new {@link RedeemRequestBuilder} and sets the default values.
      * @param pathParameters Path parameters for the request
