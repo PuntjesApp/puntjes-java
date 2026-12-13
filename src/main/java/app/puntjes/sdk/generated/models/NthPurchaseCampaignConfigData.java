@@ -19,6 +19,10 @@ public class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Pars
      */
     private java.util.List<Integer> branchIds;
     /**
+     * The product categories that give a stamp, one per unit of a product in them.
+     */
+    private java.util.List<String> categories;
+    /**
      * The groups this campaign is for. Absent or empty means everyone.
      */
     private java.util.List<Integer> customerGroupIds;
@@ -31,9 +35,17 @@ public class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Pars
      */
     private NthPurchaseCampaignConfigDataGift gift;
     /**
+     * The most valid vouchers of this card a customer can hold before the next stamp. Null means no limit.
+     */
+    private Integer maxOpenVouchers;
+    /**
      * The smallest purchase that counts, in cents.
      */
     private Integer minAmount;
+    /**
+     * The products that give a stamp, one per unit. Empty with no categories means every purchase gives one.
+     */
+    private java.util.List<CampaignProductRuleData> products;
     /**
      * Which shape this is.
      */
@@ -71,6 +83,14 @@ public class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Pars
         return this.branchIds;
     }
     /**
+     * Gets the categories property value. The product categories that give a stamp, one per unit of a product in them.
+     * @return a {@link java.util.List<String>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<String> getCategories() {
+        return this.categories;
+    }
+    /**
      * Gets the customer_group_ids property value. The groups this campaign is for. Absent or empty means everyone.
      * @return a {@link java.util.List<Integer>}
      */
@@ -92,12 +112,15 @@ public class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Pars
      */
     @jakarta.annotation.Nonnull
     public Map<String, java.util.function.Consumer<ParseNode>> getFieldDeserializers() {
-        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(6);
+        final HashMap<String, java.util.function.Consumer<ParseNode>> deserializerMap = new HashMap<String, java.util.function.Consumer<ParseNode>>(9);
         deserializerMap.put("branch_ids", (n) -> { this.setBranchIds(n.getCollectionOfPrimitiveValues(Integer.class)); });
+        deserializerMap.put("categories", (n) -> { this.setCategories(n.getCollectionOfPrimitiveValues(String.class)); });
         deserializerMap.put("customer_group_ids", (n) -> { this.setCustomerGroupIds(n.getCollectionOfPrimitiveValues(Integer.class)); });
         deserializerMap.put("every_n", (n) -> { this.setEveryN(n.getIntegerValue()); });
         deserializerMap.put("gift", (n) -> { this.setGift(n.getObjectValue(NthPurchaseCampaignConfigDataGift::createFromDiscriminatorValue)); });
+        deserializerMap.put("max_open_vouchers", (n) -> { this.setMaxOpenVouchers(n.getIntegerValue()); });
         deserializerMap.put("min_amount", (n) -> { this.setMinAmount(n.getIntegerValue()); });
+        deserializerMap.put("products", (n) -> { this.setProducts(n.getCollectionOfObjectValues(CampaignProductRuleData::createFromDiscriminatorValue)); });
         deserializerMap.put("type", (n) -> { this.setType(n.getEnumValue(NthPurchaseCampaignConfigDataType::forValue)); });
         return deserializerMap;
     }
@@ -110,12 +133,28 @@ public class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Pars
         return this.gift;
     }
     /**
+     * Gets the max_open_vouchers property value. The most valid vouchers of this card a customer can hold before the next stamp. Null means no limit.
+     * @return a {@link Integer}
+     */
+    @jakarta.annotation.Nullable
+    public Integer getMaxOpenVouchers() {
+        return this.maxOpenVouchers;
+    }
+    /**
      * Gets the min_amount property value. The smallest purchase that counts, in cents.
      * @return a {@link Integer}
      */
     @jakarta.annotation.Nullable
     public Integer getMinAmount() {
         return this.minAmount;
+    }
+    /**
+     * Gets the products property value. The products that give a stamp, one per unit. Empty with no categories means every purchase gives one.
+     * @return a {@link java.util.List<CampaignProductRuleData>}
+     */
+    @jakarta.annotation.Nullable
+    public java.util.List<CampaignProductRuleData> getProducts() {
+        return this.products;
     }
     /**
      * Gets the type property value. Which shape this is.
@@ -132,10 +171,13 @@ public class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Pars
     public void serialize(@jakarta.annotation.Nonnull final SerializationWriter writer) {
         Objects.requireNonNull(writer);
         writer.writeCollectionOfPrimitiveValues("branch_ids", this.getBranchIds());
+        writer.writeCollectionOfPrimitiveValues("categories", this.getCategories());
         writer.writeCollectionOfPrimitiveValues("customer_group_ids", this.getCustomerGroupIds());
         writer.writeIntegerValue("every_n", this.getEveryN());
         writer.writeObjectValue("gift", this.getGift());
+        writer.writeIntegerValue("max_open_vouchers", this.getMaxOpenVouchers());
         writer.writeIntegerValue("min_amount", this.getMinAmount());
+        writer.writeCollectionOfObjectValues("products", this.getProducts());
         writer.writeEnumValue("type", this.getType());
         writer.writeAdditionalData(this.getAdditionalData());
     }
@@ -152,6 +194,13 @@ public class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Pars
      */
     public void setBranchIds(@jakarta.annotation.Nullable final java.util.List<Integer> value) {
         this.branchIds = value;
+    }
+    /**
+     * Sets the categories property value. The product categories that give a stamp, one per unit of a product in them.
+     * @param value Value to set for the categories property.
+     */
+    public void setCategories(@jakarta.annotation.Nullable final java.util.List<String> value) {
+        this.categories = value;
     }
     /**
      * Sets the customer_group_ids property value. The groups this campaign is for. Absent or empty means everyone.
@@ -175,11 +224,25 @@ public class NthPurchaseCampaignConfigData implements AdditionalDataHolder, Pars
         this.gift = value;
     }
     /**
+     * Sets the max_open_vouchers property value. The most valid vouchers of this card a customer can hold before the next stamp. Null means no limit.
+     * @param value Value to set for the max_open_vouchers property.
+     */
+    public void setMaxOpenVouchers(@jakarta.annotation.Nullable final Integer value) {
+        this.maxOpenVouchers = value;
+    }
+    /**
      * Sets the min_amount property value. The smallest purchase that counts, in cents.
      * @param value Value to set for the min_amount property.
      */
     public void setMinAmount(@jakarta.annotation.Nullable final Integer value) {
         this.minAmount = value;
+    }
+    /**
+     * Sets the products property value. The products that give a stamp, one per unit. Empty with no categories means every purchase gives one.
+     * @param value Value to set for the products property.
+     */
+    public void setProducts(@jakarta.annotation.Nullable final java.util.List<CampaignProductRuleData> value) {
+        this.products = value;
     }
     /**
      * Sets the type property value. Which shape this is.
