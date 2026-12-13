@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.0](https://github.com/PuntjesApp/puntjes-java/compare/1.8.0...1.9.0) (2026-12-13)
+
+
+### Features
+
+* regenerate from puntjes-openapi v2.9.0 ([#29](https://github.com/PuntjesApp/puntjes-java/issues/29)) ([a642fa5](https://github.com/PuntjesApp/puntjes-java/commit/a642fa53762ebeaf1cd6146d7550e1370d5e0ba6))
+
 ## [1.8.0](https://github.com/PuntjesApp/puntjes-java/compare/1.7.0...1.8.0) (2026-12-02)
 
 
